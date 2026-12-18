@@ -1,0 +1,24 @@
+name: StructureLocator
+version: 1.0.0
+main: com.minecraftwork.structurelocator.StructureLocatorPlugin
+api-version: '1.20'
+author: MinecraftWork
+description: 结构定位器 —— 消耗经验等级,在指定维度定位指定结构的变种 (Paper 1.20.1)
+website: https://localhost/
+
+commands:
+  slocate:
+    description: 打开结构定位菜单,或直接定位/管理
+    usage: /slocate [定位|结构 <id>|give|reload|list]
+    aliases: [locator, dingwei, jiegoudingwei, 结构定位, 定位]
+
+permissions:
+  structurelocator.use:
+    description: 允许打开定位菜单并执行定位
+    default: true
+  structurelocator.free:
+    description: 定位时不消耗经验等级
+    default: op
+  structurelocator.admin:
+    description: 重载配置、发放载体物品
+    default: op

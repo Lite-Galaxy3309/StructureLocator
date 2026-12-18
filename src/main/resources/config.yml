@@ -1,0 +1,92 @@
+# ============================================================
+#  StructureLocator - Paper 1.20.1
+#  结构定位器:右键载体物品打开菜单,选维度 -> 选结构 -> 选变种,
+#  扣除经验等级后在该维度定位最近的该结构。
+#  修改后执行 /slocate reload 生效。
+# ============================================================
+
+settings:
+  # 每次定位消耗的经验等级。置 0 表示免费。
+  cost-levels: 20
+  # 两次定位之间的冷却时间(秒),防止刷。置 0 表示无冷却。
+  cooldown-seconds: 10
+  # 搜索半径,单位「区块」。原版 /locate 用的就是 100(即 1600 格)。
+  # 调大会明显变慢,因为定位是在主线程同步执行的。
+  search-radius-chunks: 100
+  # true = 只在没被探索过的区块里找(原版 findUnexplored 语义)。
+  find-unexplored: false
+  # 定位失败(范围内找不到结构)时是否把经验退还。
+  refund-on-failure: true
+  # 是否播放音效。
+  play-sounds: true
+  # 定位期间是否让玩家看到一条 ActionBar 提示。
+  action-bar-hint: true
+
+# ---------- 载体物品 ----------
+item:
+  # 载体物品的显示名与说明。支持 & 颜色代码。
+  name: '&b结构定位器'
+  lore:
+    - '&7右键打开定位菜单'
+    - '&7选择维度、结构与变种'
+    - '&8每次定位消耗 &f{cost} &8级经验'
+  # 物品是否带附魔光效(只是外观,不影响功能)。
+  glow: true
+  # 是否注册 3x3 合成配方。
+  recipe-enabled: true
+
+# ---------- 合成配方 ----------
+# 固定 3x3 版式:
+#        left    middle    right
+#   top    a        b         c
+#   mid    d        e         f
+#   bottom g        h         i
+# 值填 Material 名称(不区分大小写),或不写/留空字符串表示该格必须为空。
+# 默认版式(你指定的样子):
+#        钻石     磁石     钻石
+#        紫水晶   时钟     紫水晶
+#        紫颂果   磁石     下界合金升级模板
+recipe:
+  a-top-left: DIAMOND
+  b-top: LODESTONE
+  c-top-right: DIAMOND
+  d-middle-left: AMETHYST_SHARD
+  e-middle: CLOCK
+  f-middle-right: AMETHYST_SHARD
+  g-bottom-left: CHORUS_FRUIT
+  h-bottom: LODESTONE
+  i-bottom-right: NETHERITE_UPGRADE_SMITHING_TEMPLATE
+
+# ---------- 界面 ----------
+gui:
+  dimension-title: '&8结构定位 · 选择维度'
+  structure-title: '&8结构定位 · 选择结构'
+  variant-title: '&8结构定位 · 选择变种'
+  icons:
+    filler: GRAY_STAINED_GLASS_PANE
+    back: ARROW
+    close: BARRIER
+    prev: SPECTRAL_ARROW
+    next: SPECTRAL_ARROW
+    overworld: GRASS_BLOCK
+    nether: NETHERRACK
+    end: END_STONE
+    structure: COMPASS
+    variant: RECOVERY_COMPASS
+    exp: EXPERIENCE_BOTTLE
+
+# ---------- 文案 ----------
+messages:
+  prefix: '&8[&b定位&8] &r'
+  no-permission: '&c你没有权限这么做。'
+  player-only: '&c该指令只能由玩家执行。'
+  not-enough-levels: '&c经验不足:需要 &f{need} &c级,你只有 &f{have} &c级。'
+  charged: '&7已消耗 &f{cost} &7级经验,正在定位 &f{structure}&7……'
+  cooldown: '&c定位冷却中,还需 &f{seconds} &c秒。'
+  busy: '&c上一次定位还没结束,请稍候。'
+  found: '&a找到 &f{structure}&a:&f {x}&a, &f{y}&a, &f{z} &7({world}, 距离 &f{distance} &7格)'
+  not-found: '&c在 &f{radius} &c区块范围内没有找到 &f{structure}&c。'
+  refunded: '&7已退还 &f{cost} &7级经验。'
+  world-missing: '&c这个维度没有已加载的世界。'
+  reloaded: '&a配置已重载。'
+  gave: '&a已给予 &f{player} &a一个结构定位器。'
